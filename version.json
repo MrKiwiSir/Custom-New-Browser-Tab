@@ -1,4 +1,4 @@
 {
-  "version": "2.3.1",
-  "notes": "Clearer message when your GitHub token can't see your backup repository."
+  "version": "2.3.2",
+  "notes": "Open tabs now pick up a restore or edit made in another tab, so an older tab can no longer undo it."
 }

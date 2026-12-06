@@ -1519,6 +1519,16 @@
   renderDashboard();
   initUpdates();
 
+  // When another tab saves (a restore, an edit, a load from GitHub), pick up
+  // its layout here too. Without this an older tab keeps the layout it
+  // loaded and writes it back the next time anything on it is clicked,
+  // undoing the other tab's change.
+  window.addEventListener("storage", (event) => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    state = loadState();
+    renderDashboard();
+  });
+
   if (syncConfig.autoPull && syncConfig.token && syncConfig.repo) {
     pullFromGitHub(true);
   }
