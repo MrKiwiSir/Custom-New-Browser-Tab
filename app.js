@@ -957,7 +957,7 @@
 
     const prevRepo = syncConfig.repo;
     syncConfig = {
-      token: document.getElementById("ghToken").value.trim(),
+      token: document.getElementById("ghToken").value.replace(/[\s\u200B-\u200D\uFEFF]/g, ""),
       repo: repoVal,
       branch: repoVal === prevRepo ? (syncConfig.branch || "") : "",
       repoIsPrivate: undefined,
@@ -1105,11 +1105,18 @@
             `https://api.github.com/repos/${encodeURIComponent(parsedRepo.owner)}/${encodeURIComponent(parsedRepo.repo)}`,
             { headers, cache: "no-store" }
           ).catch(() => null);
-          if (repoRes && repoRes.status === 404) {
-            setGhStatus(`Your token can't see the repository "${parsedRepo.owner}/${parsedRepo.repo}". On GitHub, open the token and make sure Repository access includes this repository and Contents is set to Read and write. Also check the repository link.`, true);
+          const where = `${parsedRepo.owner}/${parsedRepo.repo}`;
+          if (!repoRes) {
+            setGhStatus("Could not reach GitHub. Are you online?", true);
+          } else if (repoRes.status === 401) {
+            setGhStatus("GitHub did not accept the token. It may have been cut off when pasted, or deleted or regenerated on GitHub. Copy the whole token again (it starts with github_pat_), paste it into GitHub Token, click Save Settings, then try again.", true);
+          } else if (repoRes.status === 404 || repoRes.status === 403) {
+            setGhStatus(`Your token can't see the repository "${where}". On GitHub, open the token and make sure Repository access includes this repository and Contents is set to Read and write. Also check the repository link.`, true);
+          } else if (!repoRes.ok) {
+            setGhStatus(`GitHub answered with an error (${repoRes.status}) for "${where}". Try again in a minute.`, true);
           } else {
             const label = syncConfig.syncMode === "shared" ? "Shared" : (syncConfig.profileName || detectBrowserName());
-            setGhStatus(`No backup found for "${label}" (looked for ${repoPath}). If this browser has never been backed up, click "Save to GitHub Now".`, true);
+            setGhStatus(`No backup found for "${label}" (looked for ${repoPath} in ${where}). If this browser has never been backed up, click "Save to GitHub Now".`, true);
           }
         }
         return;
