@@ -1098,8 +1098,19 @@
 
       if (res.status === 404) {
         if (!onlyIfNewer) {
-          const label = syncConfig.syncMode === "shared" ? "Shared" : (syncConfig.profileName || detectBrowserName());
-          setGhStatus(`No backup found yet for "${label}". Click "Save to GitHub Now" first.`, true);
+          // GitHub also says "not found" when the token is not allowed to see
+          // the repository. Tell those apart, so nobody is sent to "Save to
+          // GitHub Now" (which would replace a real backup) by mistake.
+          const repoRes = await fetch(
+            `https://api.github.com/repos/${encodeURIComponent(parsedRepo.owner)}/${encodeURIComponent(parsedRepo.repo)}`,
+            { headers, cache: "no-store" }
+          ).catch(() => null);
+          if (repoRes && repoRes.status === 404) {
+            setGhStatus(`Your token can't see the repository "${parsedRepo.owner}/${parsedRepo.repo}". On GitHub, open the token and make sure Repository access includes this repository and Contents is set to Read and write. Also check the repository link.`, true);
+          } else {
+            const label = syncConfig.syncMode === "shared" ? "Shared" : (syncConfig.profileName || detectBrowserName());
+            setGhStatus(`No backup found for "${label}" (looked for ${repoPath}). If this browser has never been backed up, click "Save to GitHub Now".`, true);
+          }
         }
         return;
       }
