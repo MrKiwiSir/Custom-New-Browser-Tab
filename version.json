@@ -1,4 +1,4 @@
 {
-  "version": "2.3.3",
-  "notes": "Clearer GitHub backup errors: says when the token was not accepted, and which repository was checked."
+  "version": "2.3.4",
+  "notes": "Load from GitHub now says so when the repository link points at a public repository instead of your private backup."
 }

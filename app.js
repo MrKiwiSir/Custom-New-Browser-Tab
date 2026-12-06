@@ -1090,6 +1090,10 @@
     try {
       if (!onlyIfNewer) setGhStatus("Loading from GitHub...");
       const branch = await resolveBranch(parsedRepo, headers);
+      if (syncConfig.repoIsPrivate === false) {
+        if (!onlyIfNewer) setGhStatus(`"${parsedRepo.owner}/${parsedRepo.repo}" is a public repository, so it can't hold your backup. Paste the link to your private backup repository into GitHub Repository Link instead.`, true);
+        return;
+      }
       const repoPath = getAutomaticRepoPath(syncConfig);
       const encodedPath = encodeRepoPath(repoPath);
       const url = `https://api.github.com/repos/${encodeURIComponent(parsedRepo.owner)}/${encodeURIComponent(parsedRepo.repo)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`;
