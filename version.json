@@ -1,4 +1,4 @@
 {
-  "version": "2.3.4",
-  "notes": "Load from GitHub now says so when the repository link points at a public repository instead of your private backup."
+  "version": "2.4.0",
+  "notes": "New Space Above Shortcuts slider in Settings, to push your shortcuts further down the page."
 }

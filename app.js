@@ -115,6 +115,7 @@
         iconSize: 88,
         iconRadius: 18,
         gridGap: 18,
+        topSpace: 28,
         showLabels: true,
         openInNewTab: false,
         theme: "light"
@@ -257,6 +258,7 @@
     root.style.setProperty("--icon-size", `${s.iconSize || 88}px`);
     root.style.setProperty("--icon-radius", `${s.iconRadius ?? 18}px`);
     root.style.setProperty("--grid-gap", `${s.gridGap || 18}px`);
+    root.style.setProperty("--top-space", `${s.topSpace ?? 28}px`);
 
     document.body.classList.toggle("hide-labels", !s.showLabels);
 
@@ -760,6 +762,8 @@
     document.getElementById("valIconRadius").textContent = `${s.iconRadius ?? 18}px`;
     document.getElementById("settingGridGap").value = String(s.gridGap || 18);
     document.getElementById("valGridGap").textContent = `${s.gridGap || 18}px`;
+    document.getElementById("settingTopSpace").value = String(s.topSpace ?? 28);
+    document.getElementById("valTopSpace").textContent = `${s.topSpace ?? 28}px`;
     document.getElementById("settingTheme").value = s.theme || "light";
     document.getElementById("settingShowLabels").checked = !!s.showLabels;
     document.getElementById("settingOpenNewTab").checked = !!s.openInNewTab;
@@ -1335,6 +1339,13 @@
       applyThemeAndVars();
     });
     document.getElementById("settingGridGap").addEventListener("change", () => saveState(true));
+
+    document.getElementById("settingTopSpace").addEventListener("input", (e) => {
+      state.settings.topSpace = Number(e.target.value);
+      document.getElementById("valTopSpace").textContent = `${state.settings.topSpace}px`;
+      applyThemeAndVars();
+    });
+    document.getElementById("settingTopSpace").addEventListener("change", () => saveState(true));
 
     document.getElementById("settingTheme").addEventListener("change", (e) => {
       state.settings.theme = e.target.value;

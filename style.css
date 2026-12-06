@@ -18,6 +18,7 @@
   --icon-size: 88px;
   --icon-radius: 18px;
   --grid-gap: 18px;
+  --top-space: 28px;
 }
 
 body.theme-dark {
@@ -52,11 +53,12 @@ html, body {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 28px 28px 80px;
+  padding: var(--top-space) 28px 80px;
 }
 
+/* Leave room for the Edit toolbar, whatever the chosen top space. */
 body.is-editing #app {
-  padding-top: 76px;
+  padding-top: max(76px, var(--top-space));
 }
 
 /* Dashboard grid */
